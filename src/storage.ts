@@ -36,17 +36,23 @@ export function parseState(raw: string): AppState {
   return { target: data.target, subjects };
 }
 
-export function load(store: Pick<Storage, 'getItem'> = localStorage): AppState {
+export function load(store?: Pick<Storage, 'getItem'>): AppState {
   try {
-    const raw = store.getItem(STORAGE_KEY);
+    const raw = (store ?? localStorage).getItem(STORAGE_KEY);
     return raw ? parseState(raw) : DEFAULT_STATE;
   } catch {
     return DEFAULT_STATE;
   }
 }
 
-export function save(state: AppState, store: Pick<Storage, 'setItem'> = localStorage) {
-  store.setItem(STORAGE_KEY, JSON.stringify(state));
+/** Persists state. Returns false when storage is unavailable or full (private mode, quota). */
+export function save(state: AppState, store?: Pick<Storage, 'setItem'>): boolean {
+  try {
+    (store ?? localStorage).setItem(STORAGE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function newId(): string {

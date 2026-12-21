@@ -29,4 +29,23 @@ describe('storage', () => {
     expect(st.subjects[0].name).toBe('CN');
     expect(st.subjects[0].id).toMatch(/\w+/);
   });
+  it('does not throw when storage is full or unavailable', () => {
+    const full = {
+      getItem: () => {
+        throw new Error('denied');
+      },
+      setItem: () => {
+        throw new Error('quota');
+      },
+    };
+    expect(save(DEFAULT_STATE, full)).toBe(false);
+    expect(load(full)).toEqual(DEFAULT_STATE);
+  });
+  it('rejects non-object payloads and non-integer counts', () => {
+    expect(() => parseState('null')).toThrow(/Not a bunkwise/);
+    expect(() => parseState('{"target":75}')).toThrow(/subjects/);
+    expect(() => parseState('{"target":"75","subjects":[]}')).toThrow(/Target/);
+    expect(() => parseState('{"target":75,"subjects":[{"name":"OS","attended":1.5,"total":3}]}')).toThrow(/invalid counts/);
+    expect(() => parseState('{"target":75,"subjects":[7]}')).toThrow(/no name/);
+  });
 });

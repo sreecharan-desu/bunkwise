@@ -23,7 +23,9 @@ export default function App() {
   const [targetText, setTargetText] = useState(String(target));
   const [copied, setCopied] = useState('');
 
-  useEffect(() => save(state), [state]);
+  useEffect(() => {
+    save(state);
+  }, [state]);
 
   const update = (id: string, patch: Partial<Subject>) =>
     setState((s) => ({ ...s, subjects: s.subjects.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
