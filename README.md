@@ -10,26 +10,42 @@ Add subjects with attended / held counts. Per subject it shows current percentag
 
 ![Computer Networks at 68.4%](docs/screenshot.png)
 
-## How to run
+## Architecture
+
+Single-page React app with no backend.
+
+- `src/attendance.ts` – pure integer math: percentage, safe skips, catch-up classes, semester plan, "can I skip today". Targets are whole percentages so results never depend on floating point rounding.
+- `src/storage.ts` – localStorage persistence under the key `bunkwise:v1`, plus `parseState`, which validates untrusted JSON (also used for file import). Storage failures (private mode, quota) are tolerated and fall back to defaults.
+- `src/share.ts` – builds the plain-text plan for sharing.
+- `src/App.tsx` – UI and state.
+
+## Local setup
+
+Requires Node 22+.
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:5173
-npm test
-npm run build
 ```
 
-## Stack
+## Scripts
 
-React · TypeScript · Vite · Vitest · Vercel
+| Command | What it does |
+| --- | --- |
+| `npm run lint` | oxlint |
+| `npm test` | Vitest, runs offline with no external services |
+| `npm run build` | type-check with `tsc -b`, then production build to `dist/` |
+| `npm run preview` | serve the production build locally |
+
+CI (`.github/workflows/ci.yml`) runs lint, tests and build on every push to `main`/`master` and on pull requests.
 
 ## Tests
 
-```bash
-npm test
-```
+Unit tests cover the formulas (checked against brute-force loops over small inputs), storage and import validation, and the share text. Storage is injected as an in-memory fake, so no browser is needed.
 
-Formulas in `src/attendance.test.ts` are checked against a brute-force loop.
+## Deployment
+
+The build output is static (`dist/`), so any static host works. The live site is deployed on Vercel with the Vite preset (`npm run build`, output `dist`).
 
 ## License
 
