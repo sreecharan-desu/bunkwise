@@ -224,7 +224,7 @@ function SubjectCard({ subject, target, onChange, onRemove }: {
         <div className="row whatif">
           <label>Attend next<input type="number" min={0} value={attend} onChange={(e) => setAttend(Math.max(0, Math.floor(Number(e.target.value) || 0)))} /></label>
           <label>Skip next<input type="number" min={0} value={skip} onChange={(e) => setSkip(Math.max(0, Math.floor(Number(e.target.value) || 0)))} /></label>
-          <p aria-live="polite">You would be at <b>{fmt(proj)}</b>{proj !== null && (proj >= target ? ', above target.' : ', below target.')}</p>
+          <p aria-live="polite">You would be at <b>{fmt(proj)}</b>{proj !== null && (100 * (attended + attend) >= target * (total + attend + skip) ? ', above target.' : ', below target.')}</p>
         </div>
       </details>
       <details>
