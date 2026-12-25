@@ -1,4 +1,4 @@
-# bunkwise
+# guava
 
 I built this so students (including me at RGUKT) can see how many classes they can miss and still keep 75% attendance.
 
