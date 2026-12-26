@@ -147,7 +147,7 @@ export default function App() {
         {error && <p role="alert" className="error">{error}</p>}
         <p className="note">Your data stays in this browser. Nothing is sent to a server.</p>
         <p className="note">
-          Found a bug or have an idea? <a href="https://github.com/sreecharan-desu/bunkwise/issues/new" target="_blank" rel="noopener noreferrer">Open an issue</a>.
+          Found a bug or have an idea? <a href="https://github.com/sreecharan-desu/guava/issues/new" target="_blank" rel="noopener noreferrer">Open an issue</a>.
         </p>
       </footer>
     </main>
