@@ -14,7 +14,7 @@ describe('planText', () => {
     expect(lines[1]).toBe('Overall: 80.0% (40/50)');
     expect(lines[2]).toBe(`- OS: ${summary(30, 40, 75)}`);
     expect(lines[3]).toBe(`- CN: ${summary(10, 10, 75)}`);
-    expect(lines.at(-1)).toBe('Made with bunkwise');
+    expect(lines.at(-1)).toBe('Made with guava');
   });
   it('shows -- when no classes are held', () =>
     expect(planText([{ id: 'a', name: 'X', attended: 0, total: 0 }], 75).split('\n')[1]).toBe('Overall: -- (0/0)'));

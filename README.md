@@ -4,7 +4,7 @@ I built this so students (including me at RGUKT) can see how many classes they c
 
 **Live:** [bunkwise-opal.vercel.app](https://bunkwise-opal.vercel.app)
 
-![bunkwise](docs/cover.png)
+![guava](docs/cover.png)
 
 Add subjects with attended / held counts. Per subject it shows current percentage, safe skips, catch-up classes if you are short, a what-if view, and an end-of-semester plan. Overall percentage across subjects is included for colleges that use that rule. Data stays in localStorage — no backend or login.
 

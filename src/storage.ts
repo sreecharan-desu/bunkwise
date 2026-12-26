@@ -5,6 +5,7 @@ export interface AppState {
   subjects: Subject[];
 }
 
+// The key predates the rename to guava. Changing it would orphan saved data.
 export const STORAGE_KEY = 'bunkwise:v1';
 export const DEFAULT_STATE: AppState = { target: 75, subjects: [] };
 
@@ -15,9 +16,11 @@ export function isValidTarget(t: unknown): t is number {
 /** Parses untrusted JSON (localStorage or an imported file). Throws on bad data. */
 export function parseState(raw: string): AppState {
   const data = JSON.parse(raw);
-  if (!data || typeof data !== 'object') throw new Error('Not a bunkwise file.');
+  if (!data || typeof data !== 'object') throw new Error('Not a guava backup file.');
   if (!isValidTarget(data.target)) throw new Error('Target must be a whole number from 1 to 100.');
   if (!Array.isArray(data.subjects)) throw new Error('Missing subjects list.');
+  // Edit and delete match on id, so every subject needs its own.
+  const seen = new Set<string>();
   const subjects: Subject[] = data.subjects.map((s: unknown, i: number) => {
     const o = s as Record<string, unknown>;
     if (!o || typeof o.name !== 'string' || !o.name.trim())
@@ -26,8 +29,11 @@ export function parseState(raw: string): AppState {
     const total = o.total as number;
     if (!isValidCounts(attended, total))
       throw new Error(`Subject "${o.name}" has invalid counts.`);
+    let id = typeof o.id === 'string' && o.id ? o.id : newId();
+    while (seen.has(id)) id = newId();
+    seen.add(id);
     return {
-      id: typeof o.id === 'string' && o.id ? o.id : newId(),
+      id,
       name: o.name.trim().slice(0, 60),
       attended,
       total,
