@@ -29,6 +29,14 @@ describe('storage', () => {
     expect(st.subjects[0].name).toBe('CN');
     expect(st.subjects[0].id).toMatch(/\w+/);
   });
+  it('gives duplicate ids their own so edits touch one subject', () => {
+    const st = parseState(
+      '{"target":75,"subjects":[{"id":"a","name":"OS","attended":1,"total":2},{"id":"a","name":"CN","attended":2,"total":2}]}',
+    );
+    expect(st.subjects.map((s) => s.name)).toEqual(['OS', 'CN']);
+    expect(st.subjects[0].id).toBe('a');
+    expect(st.subjects[1].id).not.toBe('a');
+  });
   it('does not throw when storage is full or unavailable', () => {
     const full = {
       getItem: () => {
@@ -42,7 +50,7 @@ describe('storage', () => {
     expect(load(full)).toEqual(DEFAULT_STATE);
   });
   it('rejects non-object payloads and non-integer counts', () => {
-    expect(() => parseState('null')).toThrow(/Not a bunkwise/);
+    expect(() => parseState('null')).toThrow(/Not a guava backup/);
     expect(() => parseState('{"target":75}')).toThrow(/subjects/);
     expect(() => parseState('{"target":"75","subjects":[]}')).toThrow(/Target/);
     expect(() => parseState('{"target":75,"subjects":[{"name":"OS","attended":1.5,"total":3}]}')).toThrow(/invalid counts/);

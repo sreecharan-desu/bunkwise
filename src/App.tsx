@@ -36,7 +36,7 @@ export default function App() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'bunkwise.json';
+    a.download = 'guava.json';
     a.click();
     URL.revokeObjectURL(a.href);
   }
@@ -70,7 +70,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <h1>bunkwise</h1>
+        <h1>guava</h1>
         <p className="tag">Know how many classes you can miss, and how many you need, before the 75% rule catches you.</p>
       </header>
 

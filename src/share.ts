@@ -8,6 +8,6 @@ export function planText(subjects: Subject[], target: number): string {
   const lines = [`My attendance plan (target ${target}%)`];
   lines.push(`Overall: ${pct === null ? '--' : pct.toFixed(1) + '%'} (${all.attended}/${all.total})`);
   for (const s of subjects) lines.push(`- ${s.name}: ${summary(s.attended, s.total, target)}`);
-  lines.push('Made with bunkwise');
+  lines.push('Made with guava');
   return lines.join('\n');
 }
